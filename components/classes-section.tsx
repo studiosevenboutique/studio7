@@ -13,12 +13,12 @@ const classes = [
     link: "/classes/power-flow",
   },
   {
-    title: "SCULPT AND TONE",
+    title: "SCULPT MAT PILATES",
     description:
-      "A strength-focused Pilates class designed to tone, tighten, and strengthen the body through mindful, controlled movement. This full-body session blends dynamic sequences with targeted resistance work to help build muscle endurance, improve core stability, and enhance overall definition.",
+      "A full-body outdoor mat Pilates session rooted in slow, intentional movement. Designed to strengthen, lengthen, and sculpt your entire body in an energizing open-air setting. Bring your own mat, get ready to sweat, sculpt, and tone. Saturday mornings at 10:00 AM all summer long.",
     duration: "45 min",
-    level: "Level 2",
-    link: "/classes/sculpt-and-tone",
+    level: "All levels",
+    link: "/classes/sculpt-mat-pilates",
   },
   {
     title: "THE BURN",
@@ -26,13 +26,6 @@ const classes = [
     duration: "45 min",
     level: "Level 3",
     link: "/classes/the-burn",
-  },
-  {
-    title: "REST & RECOVER",
-    description: "Unwind and reset in this restorative reformer class designed to gently stretch the body, quiet the mind, and support deep recovery. Guided through slow, intentional movements and lengthening stretches, you'll melt into stillness while releasing tension from head to toe. The class ends with a meditative sound bath to calm the nervous system and leave you feeling grounded, recharged, and at ease.",
-    duration: "1 hour",
-    level: "All levels",
-    link: "/classes/rest-and-recover",
   },
   {
     title: "SLOW FLOW",
@@ -64,7 +57,7 @@ export default function ClassesSection() {
             </div>
           </IntersectionObserver>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {classes.map((classItem, index) => (
             <IntersectionObserver
               key={classItem.title}

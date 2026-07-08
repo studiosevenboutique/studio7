@@ -20,12 +20,12 @@ const classes = [
 		imageSrc: "/images/sculpttone.jpg",
 	},
 	{
-		id: "sculpt-and-tone",
-		title: "SCULPT AND TONE",
+		id: "sculpt-mat-pilates",
+		title: "SCULPT MAT PILATES",
 		description:
-			"A strength-focused Pilates class designed to tone, tighten, and strengthen the body through mindful, controlled movement. This full-body session blends dynamic sequences with targeted resistance work to help build muscle endurance, improve core stability, and enhance overall definition.",
+			"A full-body outdoor mat Pilates session rooted in slow, intentional movement. Designed to strengthen, lengthen, and sculpt your entire body in an energizing open-air setting. Bring your own mat, get ready to sweat, sculpt, and tone. Saturday mornings at 10:00 AM all summer long.",
 		duration: "45 min",
-		level: " 2",
+		level: "All levels",
 		imageSrc: "/images/sculptandtone1.jpg",
 	},
 	{
@@ -36,15 +36,6 @@ const classes = [
 		duration: "45 min",
 		level: " 3",
 		imageSrc: "/images/burn1.jpg",
-	},
-	{
-		id: "rest-and-recover",
-		title: "REST & RECOVER",
-		description:
-			"Unwind and reset in this restorative reformer class designed to gently stretch the body, quiet the mind, and support deep recovery. Guided through slow, intentional movements and lengthening stretches, you'll melt into stillness while releasing tension from head to toe. The class ends with a meditative sound bath to calm the nervous system and leave you feeling grounded, recharged, and at ease.",
-		duration: "1 hour",
-		level: "All levels",
-		imageSrc: "/images/restandrecover.JPG",
 	},
 	{
 		id: "slow-flow",
@@ -107,7 +98,7 @@ export default function ClassesPage() {
 						</div>
 					</div>
 
-					<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+					<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
 						{classes.map((cls, index) => (
 							<IntersectionObserver
 								key={index}

@@ -10,7 +10,22 @@ import { useFormSubmission } from "@/hooks/use-form-submission"
 import { FormPopover } from "@/components/form-popover"
 
 // Sample events data - replace with real data
-const upcomingEvents: any[] = []
+const upcomingEvents: any[] = [
+  {
+    id: "reform-rise",
+    image: "/images/sculpttone.jpg",
+    title: "Reform & Rise",
+    date: "September 1 – September 26",
+    time: "Tuesdays & Thursdays • 6:00 PM",
+    location: "Studio Seven",
+    description:
+      "A 4-week fall reset designed to help you rebuild strength, reconnect to your core, and feel your best. This beginner-friendly small-group series meets twice weekly and intentionally builds week by week with personalized guidance, accountability, and movement education.",
+    price: "$250",
+    spots: "Includes a complimentary pre-program consultation and weekly check-ins",
+    bookingUrl: "/schedule",
+    buttonText: "Reserve Your Spot",
+  },
+]
 
 // Custom Dropdown Component
 interface DropdownOption {

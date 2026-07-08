@@ -168,7 +168,7 @@ export default function PricingPage() {
                       <p className="text-base sm:text-sm">15% off all merch</p>
                     </div>
                   </div>
-                  <p className="text-3xl sm:text-2xl font-semibold mb-3 sm:mb-2">$200 / month</p>
+                  <p className="text-3xl sm:text-2xl font-semibold mb-3 sm:mb-2">$225 / month</p>
                 </CardContent>
                 <CardFooter className="pb-3 sm:pb-2">
                   <div className="w-full flex justify-center">
@@ -194,7 +194,7 @@ export default function PricingPage() {
                     <p className="text-gray-600 mb-1 sm:mb-0 text-base sm:text-sm">3 x classes. New Clients only.</p>
                     <p className="text-gray-600 mb-6 sm:mb-2 text-base sm:text-sm">Perfect for trying our studio</p>
                   </div>
-                  <p className="text-3xl sm:text-2xl font-semibold mb-6 sm:mb-4">$60</p>
+                  <p className="text-3xl sm:text-2xl font-semibold mb-6 sm:mb-4">$69</p>
                 </CardContent>
                 <CardFooter className="pb-6 sm:pb-4">
                   <div className="w-full flex justify-center">{renderMindBodyWidget("100026", "Buy Now")}</div>
@@ -207,7 +207,7 @@ export default function PricingPage() {
                     <p className="text-gray-600 mb-1 sm:mb-0 text-base sm:text-sm">1 x single reformer class.</p>
                     <p className="text-gray-600 mb-6 sm:mb-2 text-base sm:text-sm">Expires 12 months from purchase</p>
                   </div>
-                  <p className="text-3xl sm:text-2xl font-semibold mb-6 sm:mb-4">$32</p>
+                  <p className="text-3xl sm:text-2xl font-semibold mb-6 sm:mb-4">$36</p>
                 </CardContent>
                 <CardFooter className="pb-6 sm:pb-4">
                   <div className="w-full flex justify-center">{renderMindBodyWidget("100003", "Book Class")}</div>
@@ -221,7 +221,7 @@ export default function PricingPage() {
               <Card className="border shadow-sm bg-white text-center transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:border-primary/20 animate-fade-in-up text-base sm:text-sm p-2 sm:p-1 flex flex-col h-full">
                 <CardContent className="pt-6 pb-6 px-6 sm:pt-4 sm:pb-4 sm:px-4 flex-grow flex flex-col justify-center min-h-[140px]">
                   <h2 className="text-xl sm:text-lg font-medium mb-4 sm:mb-2">5 Class Pack</h2>
-                  <p className="text-2xl sm:text-xl font-semibold mb-4 sm:mb-2">$140</p>
+                  <p className="text-2xl sm:text-xl font-semibold mb-4 sm:mb-2">$160</p>
                 </CardContent>
                 <CardFooter className="pb-6 sm:pb-4">
                   <div className="w-full flex justify-center">{renderMindBodyWidget("100007", "Buy Now")}</div>
@@ -230,7 +230,7 @@ export default function PricingPage() {
               <Card className="border shadow-sm bg-white text-center transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:border-primary/20 animate-fade-in-up text-base sm:text-sm p-2 sm:p-1 flex flex-col h-full">
                 <CardContent className="pt-6 pb-6 px-6 sm:pt-4 sm:pb-4 sm:px-4 flex-grow flex flex-col justify-center min-h-[140px]">
                   <h2 className="text-xl sm:text-lg font-medium mb-4 sm:mb-2">10 Class Pack</h2>
-                  <p className="text-2xl sm:text-xl font-semibold mb-4 sm:mb-2">$270</p>
+                  <p className="text-2xl sm:text-xl font-semibold mb-4 sm:mb-2">$300</p>
                 </CardContent>
                 <CardFooter className="pb-4 sm:pb-2">
                   <div className="w-full flex justify-center">{renderMindBodyWidget("100008", "Buy Now")}</div>
@@ -239,7 +239,7 @@ export default function PricingPage() {
               <Card className="border shadow-sm bg-white text-center transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:border-primary/20 animate-fade-in-up text-base sm:text-sm p-2 sm:p-1 flex flex-col h-full">
                 <CardContent className="pt-6 pb-6 px-6 sm:pt-4 sm:pb-4 sm:px-4 flex-grow flex flex-col justify-center min-h-[140px]">
                   <h2 className="text-xl sm:text-lg font-medium mb-4 sm:mb-2">20 Class Pack</h2>
-                  <p className="text-2xl sm:text-xl font-semibold mb-4 sm:mb-2">$500</p>
+                  <p className="text-2xl sm:text-xl font-semibold mb-4 sm:mb-2">$560</p>
                 </CardContent>
                 <CardFooter className="pb-4 sm:pb-2">
                   <div className="w-full flex justify-center">{renderMindBodyWidget("100009", "Buy Now")}</div>
@@ -255,8 +255,8 @@ export default function PricingPage() {
             <div className="grid md:grid-cols-2 gap-4 mb-16">
               <Card className="border shadow-sm bg-white text-center transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:border-primary/20 animate-fade-in-up text-base sm:text-sm p-2 sm:p-1">
                 <CardContent className="pt-4 pb-4 px-6 sm:pt-2 sm:pb-2 sm:px-2">
-                  <h2 className="text-xl sm:text-lg font-medium mb-4 sm:mb-2">1:1 Private Reformer Session</h2>
-                  <p className="text-2xl sm:text-xl font-semibold mb-4 sm:mb-2">$100</p>
+                  <h2 className="text-xl sm:text-lg font-medium mb-4 sm:mb-2">Private Reformer Session</h2>
+                  <p className="text-2xl sm:text-xl font-semibold mb-4 sm:mb-2">$115</p>
                 </CardContent>
                 <CardFooter className="pb-4 sm:pb-2">
                   <div className="w-full flex justify-center">{renderMindBodyWidget("100005", "Book Private")}</div>
@@ -264,7 +264,7 @@ export default function PricingPage() {
               </Card>
               <Card className="border shadow-sm bg-white text-center transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:border-primary/20 animate-fade-in-up text-base sm:text-sm p-2 sm:p-1">
                 <CardContent className="pt-4 pb-4 px-6 sm:pt-2 sm:pb-2 sm:px-2">
-                  <h2 className="text-xl sm:text-lg font-medium mb-4 sm:mb-2">Duo Private Reformer Session</h2>
+                  <h2 className="text-xl sm:text-lg font-medium mb-4 sm:mb-2">Semi Private Reformer Session</h2>
                   <p className="text-2xl sm:text-xl font-semibold mb-4 sm:mb-2">$125</p>
                 </CardContent>
                 <CardFooter className="pb-4 sm:pb-2">
