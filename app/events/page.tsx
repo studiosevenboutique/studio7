@@ -13,7 +13,7 @@ import { FormPopover } from "@/components/form-popover"
 const upcomingEvents: any[] = [
   {
     id: "her-next-chapter",
-    image: "/images/sculpttone.jpg",
+    image: "/images/DSC_2225.jpeg",
     title: "Her Next Chapter",
     date: "Friday, September 25th",
     time: "6:00 PM – 8:00 PM",
