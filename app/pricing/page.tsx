@@ -207,7 +207,7 @@ export default function PricingPage() {
                     <p className="text-gray-600 mb-1 sm:mb-0 text-base sm:text-sm">1 x single reformer class.</p>
                     <p className="text-gray-600 mb-6 sm:mb-2 text-base sm:text-sm">Expires 12 months from purchase</p>
                   </div>
-                  <p className="text-3xl sm:text-2xl font-semibold mb-6 sm:mb-4">$36</p>
+                  <p className="text-3xl sm:text-2xl font-semibold mb-6 sm:mb-4">$32</p>
                 </CardContent>
                 <CardFooter className="pb-6 sm:pb-4">
                   <div className="w-full flex justify-center">{renderMindBodyWidget("100003", "Book Class")}</div>
