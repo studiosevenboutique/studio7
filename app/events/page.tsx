@@ -13,13 +13,13 @@ import { FormPopover } from "@/components/form-popover"
 const upcomingEvents: any[] = [
   {
     id: "her-next-chapter",
-    image: "/images/DSC_2225.jpeg",
+    image: "/images/dr-martinello-promo.jpeg",
     title: "Her Next Chapter",
     date: "Friday, September 25th",
     time: "6:00 PM – 8:00 PM",
     location: "Studio Seven",
     description:
-      "An evening of women’s wellness, healthy aging, and navigating menopause with confidence. Featuring Dr. Kaitlin Martinello, ND.",
+      "An evening of women’s wellness, healthy aging, and navigating menopause with confidence. Featuring Dr. Kaitlin Martinello. ND. & The Point Wellness.",
     price: "$45 ticket",
     spots: "Includes PLEXR skin demos • skincare • light bites • wine • wellness swag bag",
     bookingUrl: "/schedule",
@@ -114,7 +114,7 @@ export default function EventsPage() {
                           src={event.image}
                           alt={event.title}
                           fill
-                          className="object-cover"
+                          className="object-cover object-top"
                         />
                       </div>
                       
