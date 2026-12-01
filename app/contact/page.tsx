@@ -25,13 +25,11 @@ const EMPTY_FORM = {
 
 export default function ContactPage() {
   const [formState, setFormState] = useState(EMPTY_FORM)
-
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSuccess, setIsSuccess] = useState(false)
   const [isError, setIsError] = useState(false)
 
   useEffect(() => {
-    // Initialize animations for elements already in view
     const handleScroll = throttle(() => {
       document.querySelectorAll(".stagger-card:not(.animate)").forEach((element) => {
         const rect = element.getBoundingClientRect()
@@ -43,10 +41,8 @@ export default function ContactPage() {
       })
     }, 100)
 
-    // Add scroll event listener
     window.addEventListener("scroll", handleScroll)
 
-    // Trigger initial animation
     const initialTimer = setTimeout(() => {
       handleScroll()
     }, 100)
@@ -89,6 +85,7 @@ export default function ContactPage() {
       setIsSubmitting(false)
     }
   }
+
   return (
     <div className="pt-20 min-h-screen">
       <div className="container-custom py-12">
@@ -142,6 +139,7 @@ export default function ContactPage() {
 
                   <form onSubmit={handleAjaxSubmit} className="space-y-4">
                     <input type="hidden" name="inquiry" value={formState.inquiry} />
+
                     <div className="grid gap-2">
                       <Label htmlFor="name">Name</Label>
                       <Input
@@ -166,6 +164,38 @@ export default function ContactPage() {
                         className="transform-gpu transition-all duration-300 focus:scale-[1.01]"
                       />
                     </div>
+
+                    <div className="grid gap-2">
+                      <Label htmlFor="phone">Phone (optional)</Label>
+                      <Input
+                        id="phone"
+                        name="phone"
+                        type="tel"
+                        value={formState.phone}
+                        onChange={(e) => setFormState({ ...formState, phone: e.target.value })}
+                        className="transform-gpu transition-all duration-300 focus:scale-[1.01]"
+                      />
+                    </div>
+
+                    <div className="grid gap-2">
+                      <Label htmlFor="inquiry">Inquiry Type</Label>
+                      <Select
+                        value={formState.inquiry}
+                        onValueChange={(value) => setFormState({ ...formState, inquiry: value })}
+                      >
+                        <SelectTrigger id="inquiry" className="transform-gpu transition-all duration-300 hover:scale-[1.01]">
+                          <SelectValue placeholder="Select inquiry type" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="general">General Inquiry</SelectItem>
+                          <SelectItem value="classes">Class Information</SelectItem>
+                          <SelectItem value="pricing">Pricing & Packages</SelectItem>
+                          <SelectItem value="private">Private Sessions</SelectItem>
+                          <SelectItem value="other">Other</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+
                     <div className="grid gap-2">
                       <Label htmlFor="subject">Subject</Label>
                       <Input
@@ -312,35 +342,3 @@ export default function ContactPage() {
     </div>
   )
 }
-
-
-                    <div className="grid gap-2">
-                      <Label htmlFor="phone">Phone (optional)</Label>
-                      <Input
-                        id="phone"
-                        name="phone"
-                        type="tel"
-                        value={formState.phone}
-                        onChange={(e) => setFormState({ ...formState, phone: e.target.value })}
-                        className="transform-gpu transition-all duration-300 focus:scale-[1.01]"
-                      />
-                    </div>
-
-                    <div className="grid gap-2">
-                      <Label htmlFor="inquiry">Inquiry Type</Label>
-                      <Select
-                        value={formState.inquiry}
-                        onValueChange={(value) => setFormState({ ...formState, inquiry: value })}
-                      >
-                        <SelectTrigger id="inquiry" className="transform-gpu transition-all duration-300 hover:scale-[1.01]">
-                          <SelectValue placeholder="Select inquiry type" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="general">General Inquiry</SelectItem>
-                          <SelectItem value="classes">Class Information</SelectItem>
-                          <SelectItem value="pricing">Pricing & Packages</SelectItem>
-                          <SelectItem value="private">Private Sessions</SelectItem>
-                          <SelectItem value="other">Other</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
