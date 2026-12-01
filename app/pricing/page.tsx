@@ -156,7 +156,7 @@ export default function PricingPage() {
             </h2>
 
             {/* Club 7 Component */}
-            <div className="grid grid-cols-1 md:grid-cols-1 gap-4 mb-8 max-w-md mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8 max-w-3xl mx-auto">
               <Card className="club7-card border shadow-sm bg-white text-center transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:border-primary/20 animate-fade-in-up text-base sm:text-sm p-2 sm:p-1 flex flex-col h-full">
                 <CardContent className="club7-content pt-3 pb-3 px-6 sm:pt-2 sm:pb-2 sm:px-2 flex-grow flex flex-col">
                   <h2 className="text-2xl sm:text-xl font-medium mb-3 sm:mb-2">CLUB 7 MEMBERSHIP</h2>
@@ -177,6 +177,23 @@ export default function PricingPage() {
                         __html: `<script src="https://widgets.mindbodyonline.com/javascripts/healcode.js" type="text/javascript"></script><healcode-widget data-version="0.2" data-link-class="healcode-contract-text-link" data-site-id="126366" data-mb-site-id="5744900" data-service-id="100" data-bw-identity-site="true" data-type="contract-link" data-inner-html="Buy Now" />`,
                       }}
                     />
+                  </div>
+                </CardFooter>
+              </Card>
+              <Card className="club7-card border shadow-sm bg-white text-center transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:border-primary/20 animate-fade-in-up text-base sm:text-sm p-2 sm:p-1 flex flex-col h-full">
+                <CardContent className="club7-content pt-3 pb-3 px-6 sm:pt-2 sm:pb-2 sm:px-2 flex-grow flex flex-col">
+                  <h2 className="text-2xl sm:text-xl font-medium mb-3 sm:mb-2">MINI MEMBERSHIP</h2>
+                  <div className="flex-grow min-h-[84px] flex flex-col justify-center">
+                    <div className="text-gray-600 space-y-1">
+                      <p className="text-base sm:text-sm">8 classes per month</p>
+                      <p className="text-base sm:text-sm">1 guest pass per month</p>
+                    </div>
+                  </div>
+                  <p className="text-3xl sm:text-2xl font-semibold mb-3 sm:mb-2">$159 / month</p>
+                </CardContent>
+                <CardFooter className="pb-3 sm:pb-2">
+                  <div className="w-full flex justify-center">
+                    <div dangerouslySetInnerHTML={{ __html: `<healcode-widget data-version="0.2" data-link-class="healcode-contract-text-link" data-site-id="126366" data-mb-site-id="5744900" data-service-id="102" data-bw-identity-site="true" data-type="contract-link" data-inner-html="Buy Now" />` }} />
                   </div>
                 </CardFooter>
               </Card>
