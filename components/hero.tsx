@@ -9,24 +9,18 @@ import TypingText from "./animations/typing-text"
 
 export default function Hero() {
   const [logoDissolved, setLogoDissolved] = useState(false)
-  const [showContent, setShowContent] = useState(false)
   const [scrollProgress, setScrollProgress] = useState(0)
   const pathname = usePathname()
   const isHomePage = pathname === "/"
 
   useEffect(() => {
     if (isHomePage) {
-      // Dissolve logo after 1.2s, then show content after 1.7s
+      // Dissolve the intro logo after 1.2s. The headline and buttons below
+      // are always rendered, so the page is never blank while this runs.
       const logoTimer = setTimeout(() => setLogoDissolved(true), 1200)
-      const contentTimer = setTimeout(() => setShowContent(true), 1700)
-      return () => {
-        clearTimeout(logoTimer)
-        clearTimeout(contentTimer)
-      }
-    } else {
-      setLogoDissolved(true)
-      setShowContent(true)
+      return () => clearTimeout(logoTimer)
     }
+    setLogoDissolved(true)
   }, [isHomePage])
 
   useEffect(() => {
@@ -38,7 +32,8 @@ export default function Hero() {
       setScrollProgress(progress)
     }
 
-    window.addEventListener('scroll', handleScroll)
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
@@ -50,9 +45,8 @@ export default function Hero() {
   }, ${
     217 + (255 - 217) * scrollProgress
   })`
-
   return (
-    <section 
+    <section
       className="relative h-screen flex items-center"
       style={{ backgroundColor }}
     >
@@ -63,45 +57,27 @@ export default function Hero() {
           filter: "brightness(0.9)"
         }}
       />
-      <div 
+      <div
         className="absolute inset-0 z-10"
-        style={{ 
+        style={{
           backgroundColor: `rgba(0, 0, 0, 0.1)`
         }}
       />
 
       {isHomePage && <AnimatedLogo scrollProgress={scrollProgress} dissolved={logoDissolved} />}
 
-      <div 
-        className={`container-custom relative z-20 text-white transition-all duration-[2s] ${
-          showContent ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-        }`}
-      >
+      <div className="container-custom relative z-20 text-white">
         <div className="max-w-2xl mx-auto mt-40" style={{ fontFamily: 'var(--font-montserrat), system-ui, sans-serif' }}>
-          <div 
-            className={`text-base md:text-lg mb-8 font-medium opacity-90 max-w-lg overflow-hidden text-center mx-auto transition-all duration-[2s] ${
-              showContent ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-            }`}
-            style={{ transitionDelay: '400ms' }}
-          >
-            {showContent && (
-              <TypingText 
-                text="Step into Studio Seven. Breathe deeper. Move better. Live well."
-                className="whitespace-pre-line"
-              />
-            )}
-          </div>
-          <div className={`flex flex-col sm:flex-row gap-4 mt-12 justify-center transition-all duration-[2s] ${
-            showContent ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-          }`}
-          style={{ transitionDelay: '600ms' }}
-          >
-            <Button 
-              size="lg" 
-              className={`bg-white text-charcoal border-2 border-white hover:bg-white/80 rounded-[200px] btn-3d px-12 py-3 transition-all duration-[2s] ${
-                showContent ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-              }`}
-              style={{ transitionDelay: '800ms' }}
+          <h1 className="text-base md:text-lg mb-8 font-medium max-w-lg overflow-hidden text-center mx-auto">
+            <TypingText
+              text="Step into Studio Seven. Breathe deeper. Move better. Live well."
+              className="whitespace-pre-line"
+            />
+          </h1>
+          <div className="flex flex-col sm:flex-row gap-4 mt-12 justify-center">
+            <Button
+              size="lg"
+              className="bg-white text-charcoal border-2 border-white hover:bg-white/80 rounded-[200px] btn-3d px-12 py-3"
               asChild
             >
               <Link href="/schedule">Book a Class</Link>
@@ -109,10 +85,7 @@ export default function Hero() {
             <Button
               variant="outline"
               size="lg"
-              className={`bg-white text-charcoal border-2 border-white hover:bg-white/80 rounded-[200px] btn-3d px-12 py-3 transition-all duration-[2s] ${
-                showContent ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-              }`}
-              style={{ transitionDelay: '1000ms' }}
+              className="bg-transparent text-white border-2 border-white hover:bg-white hover:text-charcoal rounded-[200px] btn-3d px-12 py-3"
               asChild
             >
               <Link href="/pricing">View Packages</Link>
