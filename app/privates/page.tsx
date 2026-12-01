@@ -127,7 +127,7 @@ export default function PrivatesPage() {
                 <div className="grid md:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="goals" className="block text-sm font-medium text-charcoal mb-1">
-                      What are your goals with personal training? *
+                      What are your goals with private sessions? *
                     </label>
                     <textarea
                       id="goals"
@@ -309,6 +309,15 @@ export default function PrivatesPage() {
                     />
                   </div>
                 </div>
+                <p className="text-xs text-charcoal/70 leading-relaxed text-center max-w-2xl mx-auto">
+                  We use the health information above only to plan your sessions safely. It is seen
+                  by your instructor and kept with your client record, and we never sell it. Read our{" "}
+                  <a href="/privacy-policy" className="underline hover:text-charcoal">
+                    privacy policy
+                  </a>
+                  .
+                </p>
+
 
                 <div className="text-center">
                   <button
