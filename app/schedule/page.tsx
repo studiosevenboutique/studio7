@@ -3,7 +3,6 @@
 import { useState, useEffect, Suspense } from "react"
 import { useSearchParams } from "next/navigation"
 import MindbodyTabs from "../components/mindbody-tabs"
-import Script from "next/script"
 
 function ScheduleContent() {
   const [scrollPosition, setScrollPosition] = useState(0)
