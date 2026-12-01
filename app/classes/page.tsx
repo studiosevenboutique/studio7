@@ -16,14 +16,14 @@ const classes = [
 		description:
 			"A thoughtfully designed reformer Pilates class that brings together gentle strength and mindful movement. This full-body experience encourages you to move with intention, lengthening, strengthening, with a focus on proper alignment. The perfect introduction to Pilates.",
 		duration: "45 min",
-		level: " 1",
+		level: "1",
 		imageSrc: "/images/sculpttone.jpg",
 	},
 	{
 		id: "sculpt-mat-pilates",
 		title: "SCULPT MAT PILATES",
 		description:
-			"A full-body outdoor mat Pilates session rooted in slow, intentional movement. Designed to strengthen, lengthen, and sculpt your entire body in an energizing open-air setting. Bring your own mat, get ready to sweat, sculpt, and tone. Saturday mornings at 10:00 AM all summer long.",
+			"A full-body outdoor mat Pilates session rooted in slow, intentional movement. Designed to strengthen, lengthen, and sculpt your entire body in an energizing open-air setting. Bring your own mat, get ready to sweat, sculpt, and tone.",
 		duration: "45 min",
 		level: "All levels",
 		imageSrc: "/images/sculptandtone1.jpg",
@@ -34,7 +34,7 @@ const classes = [
 		description:
 			"This class lives up to its name, a high-intensity reformer Pilates class designed to ignite your muscles and elevate your heart rate. With the jump board adding a cardio boost, this class blends low-impact bursts with powerful, muscle-toning sequences for the ultimate full-body challenge. Prepare to sweat, sculpt, and feel the burn from start to finish.",
 		duration: "45 min",
-		level: " 3",
+		level: "3",
 		imageSrc: "/images/burn1.jpg",
 	},
 	{
@@ -42,7 +42,7 @@ const classes = [
 		title: "SLOW FLOW",
 		description:
 			"Ease into your week with a gentle reformer class focused on mindful movement, deep stretching, and restorative flow. This class slows down the pace to help you connect with your breath, release tension, and move with intention — the perfect reset for body and mind.",
-		duration: "45 minutes",
+		duration: "45 min",
 		level: "All levels",
 		imageSrc: "/images/unnamed.jpg",
 	},
@@ -113,16 +113,15 @@ export default function ClassesPage() {
 											<div className="w-full h-full transform-gpu transition-transform duration-700 hover:scale-[1.05]">
 												<Image
 													src={cls.imageSrc}
-													alt={`${cls.title} - Vector illustration`}
-													fill
-													className={cls.id === "rest-and-recover" ? "object-cover object-bottom" : "object-cover"}
+													alt={`${cls.title} class at Studio Sevenll
+													className={"object-cover"
 													priority={index < 2}
 												/>
 											</div>
 										</div>
 										<div className="flex flex-col p-6 flex-grow">
 											<CardHeader className="px-0 pt-0">
-												<CardTitle className="text-lg text-sm">{cls.title}</CardTitle>
+												<CardTitle className="text-lg >{cls.title}</CardTitle>
 												<CardDescription className="flex justify-between text-xs">
 													<span>Duration: {cls.duration}</span>
 													<span>Level: {cls.level}</span>
