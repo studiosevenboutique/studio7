@@ -14,18 +14,21 @@ import DataSplitting from "@/components/animations/data-splitting"
 import IntersectionObserver from "@/components/animations/intersection-observer"
 import { throttle } from "@/lib/utils"
 
+const EMPTY_FORM = {
+  name: "",
+  email: "",
+  phone: "",
+  subject: "",
+  message: "",
+  inquiry: "general",
+}
+
 export default function ContactPage() {
-  const [formState, setFormState] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    subject: "",
-    message: "",
-    inquiry: "general",
-  })
+  const [formState, setFormState] = useState(EMPTY_FORM)
 
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSuccess, setIsSuccess] = useState(false)
+  const [isError, setIsError] = useState(false)
 
   useEffect(() => {
     // Initialize animations for elements already in view
@@ -44,32 +47,48 @@ export default function ContactPage() {
     window.addEventListener("scroll", handleScroll)
 
     // Trigger initial animation
-    setTimeout(() => {
+    const initialTimer = setTimeout(() => {
       handleScroll()
     }, 100)
 
     return () => {
       window.removeEventListener("scroll", handleScroll)
+      clearTimeout(initialTimer)
     }
   }, [])
 
   const handleAjaxSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    setIsSuccess(false);
-    const formData = new FormData(e.target as HTMLFormElement);
-    await fetch("https://formsubmit.co/ajax/info@studiosevenboutique.com", {
-      method: "POST",
-      body: formData,
-      headers: {
-        'Accept': 'application/json'
-      }
-    });
-    setIsSubmitting(false);
-    setIsSuccess(true);
-    (e.target as HTMLFormElement).reset();
-  };
+    e.preventDefault()
+    if (isSubmitting) return
 
+    const form = e.target as HTMLFormElement
+    setIsSubmitting(true)
+    setIsSuccess(false)
+    setIsError(false)
+
+    try {
+      const response = await fetch("https://formsubmit.co/ajax/info@studiosevenboutique.com", {
+        method: "POST",
+        body: new FormData(form),
+        headers: {
+          'Accept': 'application/json'
+        }
+      })
+
+      if (!response.ok) {
+        throw new Error("Request failed with status " + response.status)
+      }
+
+      setIsSuccess(true)
+      setFormState(EMPTY_FORM)
+      form.reset()
+    } catch (error) {
+      console.error("Contact form submission error:", error)
+      setIsError(true)
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
   return (
     <div className="pt-20 min-h-screen">
       <div className="container-custom py-12">
@@ -109,12 +128,20 @@ export default function ContactPage() {
                 </CardHeader>
                 <CardContent>
                   {isSuccess && (
-                    <div className="bg-green-50 border border-green-200 text-green-800 p-4 mb-4">
+                    <div role="status" className="bg-green-50 border border-green-200 text-green-800 p-4 mb-4">
                       Thank you for your message! We'll be in touch soon.
                     </div>
                   )}
 
+                  {isError && (
+                    <div role="alert" className="bg-red-50 border border-red-200 text-red-800 p-4 mb-4">
+                      Sorry, your message didn&apos;t send. Please try again, email us at
+                      info@studiosevenboutique.com, or call (519) 551-4767.
+                    </div>
+                  )}
+
                   <form onSubmit={handleAjaxSubmit} className="space-y-4">
+                    <input type="hidden" name="inquiry" value={formState.inquiry} />
                     <div className="grid gap-2">
                       <Label htmlFor="name">Name</Label>
                       <Input
@@ -139,38 +166,6 @@ export default function ContactPage() {
                         className="transform-gpu transition-all duration-300 focus:scale-[1.01]"
                       />
                     </div>
-
-                    <div className="grid gap-2">
-                      <Label htmlFor="phone">Phone (optional)</Label>
-                      <Input
-                        id="phone"
-                        name="phone"
-                        value={formState.phone}
-                        onChange={(e) => setFormState({ ...formState, phone: e.target.value })}
-                        className="transform-gpu transition-all duration-300 focus:scale-[1.01]"
-                      />
-                    </div>
-
-                    <div className="grid gap-2">
-                      <Label htmlFor="inquiry">Inquiry Type</Label>
-                      <Select
-                        name="inquiry"
-                        value={formState.inquiry}
-                        onValueChange={(value) => setFormState({ ...formState, inquiry: value })}
-                      >
-                        <SelectTrigger className="transform-gpu transition-all duration-300 hover:scale-[1.01]">
-                          <SelectValue placeholder="Select inquiry type" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="general">General Inquiry</SelectItem>
-                          <SelectItem value="classes">Class Information</SelectItem>
-                          <SelectItem value="pricing">Pricing & Packages</SelectItem>
-                          <SelectItem value="private">Private Sessions</SelectItem>
-                          <SelectItem value="other">Other</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-
                     <div className="grid gap-2">
                       <Label htmlFor="subject">Subject</Label>
                       <Input
@@ -223,11 +218,16 @@ export default function ContactPage() {
                       <MapPin className="h-5 w-5 text-charcoal mr-3 mt-0.5" />
                       <div>
                         <h3 className="font-medium">Address</h3>
-                        <p className="text-charcoal/80">
+                        <a
+                          href="https://www.google.com/maps/search/?api=1&query=300+Victoria+St+S,+Amherstburg,+ON+N9V+1M9"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-charcoal/80 hover:text-charcoal transition-colors"
+                        >
                           300 Victoria St S
                           <br />
                           Amherstburg, ON N9V 1M9
-                        </p>
+                        </a>
                       </div>
                     </div>
 
@@ -235,7 +235,9 @@ export default function ContactPage() {
                       <Phone className="h-5 w-5 text-charcoal mr-3 mt-0.5" />
                       <div>
                         <h3 className="font-medium">Phone</h3>
-                        <p className="text-charcoal/80">(519) 551-4767</p>
+                        <a href="tel:+15195514767" className="text-charcoal/80 hover:text-charcoal transition-colors">
+                          (519) 551-4767
+                        </a>
                       </div>
                     </div>
 
@@ -243,7 +245,12 @@ export default function ContactPage() {
                       <Mail className="h-5 w-5 text-charcoal mr-3 mt-0.5" />
                       <div>
                         <h3 className="font-medium">Email</h3>
-                        <p className="text-charcoal/80">info@studiosevenboutique.com</p>
+                        <a
+                          href="mailto:info@studiosevenboutique.com"
+                          className="text-charcoal/80 hover:text-charcoal transition-colors break-all"
+                        >
+                          info@studiosevenboutique.com
+                        </a>
                       </div>
                     </div>
 
@@ -252,7 +259,11 @@ export default function ContactPage() {
                       <div>
                         <h3 className="font-medium">Hours</h3>
                         <p className="text-charcoal/80">
-                          Monday - Friday: 8:00 AM - 7:00 PM
+                          Monday: 8:00 AM - 7:00 PM
+                          <br />
+                          Tuesday - Thursday: 8:00 AM - 8:00 PM
+                          <br />
+                          Friday: 8:00 AM - 9:00 AM
                           <br />
                           Saturday: 8:00 AM - 11:00 AM
                           <br />
@@ -274,8 +285,9 @@ export default function ContactPage() {
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="aspect-video bg-muted relative overflow-hidden rounded-full">
+                    <div className="aspect-video bg-muted relative overflow-hidden rounded-2xl">
                       <iframe
+                        title="Map showing Studio Seven at 300 Victoria St S, Amherstburg"
                         src="https://www.google.com/maps?q=300+Victoria+St+S,+Amherstburg,+ON+N9V+1M9,+Canada&output=embed"
                         width="100%"
                         height="100%"
@@ -300,3 +312,35 @@ export default function ContactPage() {
     </div>
   )
 }
+
+
+                    <div className="grid gap-2">
+                      <Label htmlFor="phone">Phone (optional)</Label>
+                      <Input
+                        id="phone"
+                        name="phone"
+                        type="tel"
+                        value={formState.phone}
+                        onChange={(e) => setFormState({ ...formState, phone: e.target.value })}
+                        className="transform-gpu transition-all duration-300 focus:scale-[1.01]"
+                      />
+                    </div>
+
+                    <div className="grid gap-2">
+                      <Label htmlFor="inquiry">Inquiry Type</Label>
+                      <Select
+                        value={formState.inquiry}
+                        onValueChange={(value) => setFormState({ ...formState, inquiry: value })}
+                      >
+                        <SelectTrigger id="inquiry" className="transform-gpu transition-all duration-300 hover:scale-[1.01]">
+                          <SelectValue placeholder="Select inquiry type" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="general">General Inquiry</SelectItem>
+                          <SelectItem value="classes">Class Information</SelectItem>
+                          <SelectItem value="pricing">Pricing & Packages</SelectItem>
+                          <SelectItem value="private">Private Sessions</SelectItem>
+                          <SelectItem value="other">Other</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
