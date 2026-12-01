@@ -9,8 +9,21 @@ import { Calendar, Clock, MapPin, ChevronDown } from "lucide-react"
 import { useFormSubmission } from "@/hooks/use-form-submission"
 import { FormPopover } from "@/components/form-popover"
 
-// Sample events data - replace with real data
-const upcomingEvents: any[] = [
+interface StudioEvent {
+  id: string
+  image: string
+  title: string
+  date: string
+  time: string
+  location: string
+  description: string
+  price: string
+  spots: string
+  bookingUrl: string
+  buttonText: string
+}
+
+const upcomingEvents: StudioEvent[] = [
   {
     id: "her-next-chapter",
     image: "/images/dr-martinello-promo.jpeg",
