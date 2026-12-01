@@ -14,10 +14,13 @@ export default function Footer() {
   const [email, setEmail] = useState("")
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSuccess, setIsSuccess] = useState(false)
+  const [isError, setIsError] = useState(false)
 
   const handleNewsletterSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (isSubmitting) return
     setIsSubmitting(true)
+    setIsError(false)
 
     try {
       const response = await fetch("https://formsubmit.co/ajax/info@studiosevenboutique.com", {
@@ -33,13 +36,16 @@ export default function Footer() {
         })
       })
 
-      if (response.ok) {
-        setIsSuccess(true)
-        setEmail("")
-        setTimeout(() => setIsSuccess(false), 5000)
+      if (!response.ok) {
+        throw new Error("Request failed with status " + response.status)
       }
+
+      setIsSuccess(true)
+      setEmail("")
+      setTimeout(() => setIsSuccess(false), 5000)
     } catch (error) {
       console.error("Newsletter subscription error:", error)
+      setIsError(true)
     } finally {
       setIsSubmitting(false)
     }
@@ -61,12 +67,13 @@ export default function Footer() {
     window.addEventListener("scroll", handleScroll)
 
     // Trigger initial animation
-    setTimeout(() => {
+    const initialTimer = setTimeout(() => {
       handleScroll()
     }, 100)
 
     return () => {
       window.removeEventListener("scroll", handleScroll)
+      clearTimeout(initialTimer)
     }
   }, [])
 
@@ -95,6 +102,8 @@ export default function Footer() {
             <div className="flex items-center gap-4 text-charcoal/80">
               <Link
                 href="https://www.instagram.com/studiosevenboutique/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="hover:text-charcoal transition-colors transform-gpu transition-all duration-300 hover:scale-110"
               >
                 <Instagram size={18} />
@@ -118,7 +127,6 @@ export default function Footer() {
               </Link>
             </div>
           </IntersectionObserver>
-
           {/* Quick Links */}
           <IntersectionObserver className="stagger-card">
             <h3 className="text-lg font-medium mb-4">Quick Links</h3>
@@ -153,6 +161,22 @@ export default function Footer() {
                   className="text-charcoal/80 hover:text-charcoal transition-colors transform-gpu transition-all duration-300 hover:translate-x-1"
                 >
                   Pricing
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/events"
+                  className="text-charcoal/80 hover:text-charcoal transition-colors transform-gpu transition-all duration-300 hover:translate-x-1"
+                >
+                  Events
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/privates"
+                  className="text-charcoal/80 hover:text-charcoal transition-colors transform-gpu transition-all duration-300 hover:translate-x-1"
+                >
+                  Private Sessions
                 </Link>
               </li>
               <li>
@@ -195,7 +219,6 @@ export default function Footer() {
               </li>
             </ul>
           </IntersectionObserver>
-
           {/* Newsletter */}
           <IntersectionObserver className="stagger-card">
             <h3 className="text-lg font-bold mb-4">
@@ -204,17 +227,27 @@ export default function Footer() {
               </DataSplitting>
             </h3>
             <p className="text-sm text-charcoal/80 mb-4">
-              Subscribe to our newsletter for class updates, wellness tips, and special offers.
+              Send us your email for class updates, wellness tips, and special offers.
             </p>
-            
+
             {isSuccess && (
-              <div className="bg-green-50 border border-green-200 text-green-800 p-3 mb-4 rounded text-sm">
-                Thank you for subscribing! Welcome to our community.
+              <div role="status" className="bg-green-50 border border-green-200 text-green-800 p-3 mb-4 rounded text-sm">
+                Thank you! We have your email and will be in touch.
               </div>
             )}
-            
+
+            {isError && (
+              <div role="alert" className="bg-red-50 border border-red-200 text-red-800 p-3 mb-4 rounded text-sm">
+                Sorry, that didn&apos;t go through. Please try again, or email us at info@studiosevenboutique.com.
+              </div>
+            )}
+
             <form onSubmit={handleNewsletterSubmit} className="space-y-2">
+              <label htmlFor="footer-email" className="sr-only">
+                Your email address
+              </label>
               <Input
+                id="footer-email"
                 type="email"
                 placeholder="Your email address"
                 value={email}
@@ -223,12 +256,12 @@ export default function Footer() {
                 className="bg-white border-sand focus-visible:ring-charcoal transform-gpu transition-all duration-300 focus:scale-[1.01]"
                 disabled={isSubmitting}
               />
-              <Button 
-                type="submit" 
+              <Button
+                type="submit"
                 className="w-full bg-charcoal text-white hover:bg-charcoal/90 rounded-full btn-3d"
                 disabled={isSubmitting || !email.trim()}
               >
-                {isSubmitting ? "Subscribing..." : "Subscribe"}
+                {isSubmitting ? "Sending..." : "Sign Up"}
               </Button>
             </form>
           </IntersectionObserver>
@@ -243,7 +276,7 @@ export default function Footer() {
               Privacy Policy
             </Link>
           </div>
-          <p className="text-xs opacity-60">© 2025 Studio Seven. All rights reserved.</p>
+          <p className="text-xs opacity-60">© {new Date().getFullYear()} Studio Seven. All rights reserved.</p>
         </div>
       </div>
     </footer>
