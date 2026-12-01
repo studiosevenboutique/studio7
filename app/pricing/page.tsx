@@ -221,7 +221,7 @@ export default function PricingPage() {
               <Card className="border shadow-sm bg-white text-center transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:border-primary/20 animate-fade-in-up text-base sm:text-sm p-2 sm:p-1 flex flex-col h-full">
                 <CardContent className="pt-6 pb-6 px-6 sm:pt-4 sm:pb-4 sm:px-4 flex-grow flex flex-col justify-center min-h-[140px]">
                   <h2 className="text-xl sm:text-lg font-medium mb-4 sm:mb-2">5 Class Pack</h2>
-                  <p className="text-2xl sm:text-xl font-semibold mb-4 sm:mb-2">$160</p>
+                  <p className="text-2xl sm:text-xl font-semibold mb-4 sm:mb-2">$150</p>
                 </CardContent>
                 <CardFooter className="pb-6 sm:pb-4">
                   <div className="w-full flex justify-center">{renderMindBodyWidget("100007", "Buy Now")}</div>
@@ -230,7 +230,7 @@ export default function PricingPage() {
               <Card className="border shadow-sm bg-white text-center transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:border-primary/20 animate-fade-in-up text-base sm:text-sm p-2 sm:p-1 flex flex-col h-full">
                 <CardContent className="pt-6 pb-6 px-6 sm:pt-4 sm:pb-4 sm:px-4 flex-grow flex flex-col justify-center min-h-[140px]">
                   <h2 className="text-xl sm:text-lg font-medium mb-4 sm:mb-2">10 Class Pack</h2>
-                  <p className="text-2xl sm:text-xl font-semibold mb-4 sm:mb-2">$300</p>
+                  <p className="text-2xl sm:text-xl font-semibold mb-4 sm:mb-2">$280</p>
                 </CardContent>
                 <CardFooter className="pb-4 sm:pb-2">
                   <div className="w-full flex justify-center">{renderMindBodyWidget("100008", "Buy Now")}</div>
@@ -239,7 +239,7 @@ export default function PricingPage() {
               <Card className="border shadow-sm bg-white text-center transform transition-all duration-300 hover:scale-105 hover:shadow-lg hover:border-primary/20 animate-fade-in-up text-base sm:text-sm p-2 sm:p-1 flex flex-col h-full">
                 <CardContent className="pt-6 pb-6 px-6 sm:pt-4 sm:pb-4 sm:px-4 flex-grow flex flex-col justify-center min-h-[140px]">
                   <h2 className="text-xl sm:text-lg font-medium mb-4 sm:mb-2">20 Class Pack</h2>
-                  <p className="text-2xl sm:text-xl font-semibold mb-4 sm:mb-2">$560</p>
+                  <p className="text-2xl sm:text-xl font-semibold mb-4 sm:mb-2">$500</p>
                 </CardContent>
                 <CardFooter className="pb-4 sm:pb-2">
                   <div className="w-full flex justify-center">{renderMindBodyWidget("100009", "Buy Now")}</div>
