@@ -1,7 +1,7 @@
 "use client"
 
 import Script from "next/script"
-import { useEffect, useState } from "react"
+import { useEffect, useRef } from "react"
 import { Card, CardContent } from "@/components/ui/card"
 import DataSplitting from "@/components/animations/data-splitting"
 import IntersectionObserver from "@/components/animations/intersection-observer"
@@ -17,23 +17,23 @@ declare global {
 }
 
 export default function ScheduleWidgetSection() {
-  const [isClient, setIsClient] = useState(false)
+  // The widget can signal readiness either through the script's onLoad or
+  // through its own MBXWidgetReady event. Guard so init() only runs once.
+  const hasInitialized = useRef(false)
+
+  const initWidget = () => {
+    if (hasInitialized.current) return
+    if (window.MBXWidget) {
+      hasInitialized.current = true
+      window.MBXWidget.init()
+    }
+  }
 
   useEffect(() => {
-    setIsClient(true)
-    // Ensure the widget initializes when the script loads
-    const initWidget = () => {
-      if (window.MBXWidget) {
-        window.MBXWidget.init();
-      }
-    };
-
-    // Add event listener for script load
-    window.addEventListener('MBXWidgetReady', initWidget);
-
+    window.addEventListener('MBXWidgetReady', initWidget)
     return () => {
-      window.removeEventListener('MBXWidgetReady', initWidget);
-    };
+      window.removeEventListener('MBXWidgetReady', initWidget)
+    }
   }, [])
 
   return (
@@ -54,14 +54,10 @@ export default function ScheduleWidgetSection() {
           <Card className="bg-white border-none shadow-lg">
             <CardContent className="p-8">
               <div className="mindbody-widget" data-widget-type="Schedules" data-widget-id="2223636f680"></div>
-              <Script 
+              <Script
                 src="https://brandedweb.mindbodyonline.com/embed/widget.js"
                 strategy="afterInteractive"
-                onLoad={() => {
-                  if (window.MBXWidget) {
-                    window.MBXWidget.init();
-                  }
-                }}
+                onLoad={initWidget}
               />
               <div className="mt-8">
                 <HealcodeWidget />
@@ -72,4 +68,4 @@ export default function ScheduleWidgetSection() {
       </div>
     </section>
   )
-} 
+}
